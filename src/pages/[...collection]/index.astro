@@ -1,0 +1,59 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import "../../styles/global.css";
+
+export async function getStaticPaths() {
+  const collections = ["components", "blocks", "starters"] as const;
+  const paths = [];
+
+  for (const collectionName of collections) {
+    const items = await getCollection(collectionName);
+    paths.push({
+      params: { collection: collectionName },
+      props: {
+        collectionName,
+        items,
+      },
+    });
+  }
+
+  return paths;
+}
+
+type Props = {
+  collectionName: "components" | "blocks" | "starters";
+  items: CollectionEntry<"components" | "blocks" | "starters">[];
+};
+
+const { collectionName, items } = Astro.props as Props;
+---
+
+<html>
+  <head>
+    <title>
+      {collectionName.charAt(0).toUpperCase() + collectionName.slice(1)}
+    </title>
+  </head>
+  <body>
+    <nav>
+      <a href="/">Home</a> |
+      <a href="/components">Components</a> |
+      <a href="/blocks">Blocks</a> |
+      <a href="/starters">Starters</a>
+    </nav>
+
+    <h1>{collectionName.charAt(0).toUpperCase() + collectionName.slice(1)}</h1>
+    <ul>
+      {
+        items.map((item) => (
+          <li>
+            <a href={`/${collectionName}/${item.slug}`}>
+              {item.data.title || item.slug}
+            </a>
+            {item.data.description && <p>{item.data.description}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </body>
+</html>
