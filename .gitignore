@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# content files (template examples)
+src/components/ui/button.tsx
+src/content/components/button.mdx
+src/styles/global.css
+components.json
